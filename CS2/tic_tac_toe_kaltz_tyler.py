@@ -9,22 +9,20 @@
 import random
 
 
-# create_board
+def create_board():
 # Description: Creates an empty 3x3 Tic-Tac-Toe board.
 # Parameters: None
 # Returns: board - list of 3 lists, each with 3 empty spaces
-def create_board():
     return [[" ", " ", " "],
             [" ", " ", " "],
             [" ", " ", " "]]
 
 
-# color_mark
+def color_mark(mark):
 # Description: Adds color to a mark so X prints blue and O
 #   prints red. Empty spaces are left unchanged.
 # Parameters: mark - "X", "O", or " "
 # Returns: the mark with color codes added
-def color_mark(mark):
     if mark == "X":
         return "\033[34m" + mark + "\033[0m"
     elif mark == "O":
@@ -33,12 +31,11 @@ def color_mark(mark):
         return mark
 
 
-# display_board
+def display_board(board):
 # Description: Prints the board with row and column labels
 #   and divider lines between rows.
 # Parameters: board - the 3x3 game board
 # Returns: None
-def display_board(board):
     print("    1   2   3")
     for i, row in enumerate(board):
         # Color each square before printing the row
@@ -51,14 +48,13 @@ def display_board(board):
             print("   -----------")
 
 
-# get_player_move
+def get_player_move(board, player):
 # Description: Asks the player for a row and column until
 #   they enter a valid move. Catches non-number input,
 #   numbers out of range, and spots already taken.
 # Parameters: board - the 3x3 game board
 #             player - the current player's mark, "X" or "O"
 # Returns: row, col - the move's position (each 0-2)
-def get_player_move(board, player):
     while True:
         # Catch letters or other non-number input
         try:
@@ -78,12 +74,11 @@ def get_player_move(board, player):
             return row - 1, col - 1
 
 
-# check_winner
+def check_winner(board):
 # Description: Checks all 8 ways to win: 3 rows, 3 columns,
 #   and 2 diagonals.
 # Parameters: board - the 3x3 game board
 # Returns: "X" or "O" if that player won, otherwise None
-def check_winner(board):
     # Check rows
     for row in board:
         if row[0] == row[1] == row[2] and row[0] != " ":
@@ -103,11 +98,10 @@ def check_winner(board):
     return None
 
 
-# is_draw
+def is_draw(board):
 # Description: Checks if the board is full and nobody won.
 # Parameters: board - the 3x3 game board
 # Returns: True if it's a draw, otherwise False
-def is_draw(board):
     if check_winner(board) != None:
         return False
 
@@ -120,14 +114,13 @@ def is_draw(board):
     return True
 
 
-# choose_marks
+def choose_marks(name1, name2):
 # Description: Randomly picks one player to choose X or O.
 #   Keeps asking until they enter X or O.
 # Parameters: name1 - player 1's name
 #             name2 - player 2's name
 # Returns: x_name, o_name - the X player's name, then the
 #   O player's name
-def choose_marks(name1, name2):
     chooser = random.choice([name1, name2])
     if chooser == name1:
         other = name2
@@ -144,13 +137,12 @@ def choose_marks(name1, name2):
             print("Please enter X or O.")
 
 
-# play_game
+def play_game(name1, name2):
 # Description: Runs one full game. X goes first, players take
 #   turns until someone wins or it's a draw.
 # Parameters: name1 - player 1's name
 #             name2 - player 2's name
 # Returns: None
-def play_game(name1, name2):
     board = create_board()
     x_name, o_name = choose_marks(name1, name2)
     print(x_name + " is " + color_mark("X") + " and goes first!")
@@ -191,12 +183,11 @@ def play_game(name1, name2):
             player = "X"
 
 
-# main
+def main():
 # Description: Gets both player names, then keeps playing
 #   games until the players choose to stop.
 # Parameters: None
 # Returns: None
-def main():
     name1 = input("Player 1, enter your name: ")
     name2 = input("Player 2, enter your name: ")
 
