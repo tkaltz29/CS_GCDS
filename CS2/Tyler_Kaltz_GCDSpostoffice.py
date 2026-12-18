@@ -1,3 +1,14 @@
+#******************************************************
+#*  Name: Tyler Kaltz                                 *
+#*  Date: 12/18/2026                                  *
+#*  Assignment: Post Office                           *
+#*  Description: finds the cost to mail something     *
+#*  based on its size and the zip codes               *
+#******************************************************
+
+
+
+
 def getZone(zipcode):
 # Description: finds which postal zone a zip code is in
 # Parameters: zipcode - the zip code as a string
